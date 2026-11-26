@@ -1,0 +1,112 @@
+/* =========================================
+   LETTER FALLING ANIMATION
+   ========================================= */
+
+
+/*
+ * IMPORTANT:
+ * Keep every word together.
+ */
+.fall-word {
+    display: inline-block;
+    white-space: nowrap;
+}
+
+
+/*
+ * Individual letters.
+ */
+.fall-letter {
+    display: inline-block;
+
+    opacity: 0;
+
+    transform:
+        translate3d(var(--x), var(--y), 0)
+        rotate(var(--rotate));
+
+    animation:
+        fallLetter
+        var(--duration)
+        ease-out
+        var(--delay)
+        forwards;
+}
+
+
+@keyframes fallLetter {
+
+    0% {
+        opacity: 0;
+
+        transform:
+            translate3d(var(--x), var(--y), 0)
+            rotate(var(--rotate));
+    }
+
+
+    70% {
+        opacity: 1;
+
+        transform:
+            translate3d(
+                calc(var(--x) * 0.08),
+                8px,
+                0
+            )
+            rotate(2deg);
+    }
+
+
+    100% {
+        opacity: 1;
+
+        transform:
+            translate3d(0, 0, 0)
+            rotate(0deg);
+    }
+}
+
+/* =========================================
+   FLOWER SHOWER
+   ========================================= */
+
+.flower {
+    position: fixed;
+    top: -60px;
+    z-index: 99999;
+
+    pointer-events: none;
+
+    font-size: 24px;
+
+    animation:
+        flowerDrop 4.5s linear forwards;
+}
+
+
+@keyframes flowerDrop {
+
+    0% {
+        opacity: 0;
+        transform:
+            translate3d(0, -60px, 0)
+            rotate(0deg);
+    }
+
+    8% {
+        opacity: 1;
+    }
+
+    100% {
+        opacity: 0;
+
+        transform:
+            translate3d(
+                var(--flower-x),
+                110vh,
+                0
+            )
+            rotate(var(--flower-rotate));
+    }
+}
